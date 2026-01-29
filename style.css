@@ -1,0 +1,110 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f7;
+    color: #333;
+    padding: 20px 20px;
+}
+.container{
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+h1{
+    text-align: center;
+    color: #2c3e50;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+.question-block{
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.question-block ul li{
+    list-style: none;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    transition: 0.2s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: border 0.3s ease;
+}
+.question-block ul li:hover{
+    border: 1px solid #259d49;
+}
+.question-block ul li.active{
+    border: 1px solid #259d49;
+}
+.question-block ul li label{
+    width: 100%;
+    padding: 12px;
+    cursor: pointer;
+}
+.question-block ul{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+}
+.stats{
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+.question-block p{
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+}
+.not-click{
+     border: 1px solid red;
+}
+.question-block .answer{
+    background: #55c075;
+}
+.question-block .wrong{
+    background: #d03030;
+    border: 1px solid #d03030 !important;
+}
+.result{
+    display: flex;
+    justify-content: center;
+    font-weight: 600;
+}
+@media(max-width: 500px){
+    .question-block ul {
+        grid-template-columns: 1fr;
+    }
+}
+@media(max-width: 767px){
+    .submit-btn{
+        font-size: 16px;
+    }
+    h1{
+        font-size: 25px;
+    }
+}

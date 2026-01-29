@@ -1,0 +1,91 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+.wrap {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.form,
+.list {
+    width: 50%;
+    border: 1px solid #ccc;
+    padding: 15px;
+}
+
+textarea,
+input,
+select,
+button {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 6px;
+}
+
+.item {
+    border-bottom: 1px dashed #ccc;
+    padding: 8px 0;
+}
+
+.danger {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    max-width: 120px;
+}
+
+.danger.small {
+    width: auto;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.box-btn-edit .edit {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    width: fit-content;
+}
+.top-list-admin{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.top-list-admin h3{
+    margin: 0px;
+}
+.box-btn-edit{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+.form-admin textarea{
+    width: 100%;
+}
+.h2-cs-adm{
+    margin-bottom: 20px;
+}
+#formTitle{
+    margin-bottom: 30px;
+}
+@media(max-width: 767px){
+    .wrap {
+        flex-direction: column;
+    }
+    .form, .list {
+        width: 95%;
+    }
+}

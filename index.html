@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Mastery</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+<div class="container">
+    <h1>Vocabulary Mastery</h1>
+    <p class="stats"></p>
+
+    <div id="quiz-wrapper"></div>
+
+    <div id="result" class="result"></div>
+
+    <button class="submit-btn" onclick="evaluateQuiz()">Nộp bài & Xem kết quả</button>
+</div>
+
+<script>
+const DEFAULT_DATA = [
+    {
+        q: "Culture shock often happens when you...",
+        ops: ["travel abroad", "eat local food", "learn online", "stay home"],
+        a: "A"
+    },
+    {
+        q: "Adaptation means...",
+        ops: ["refusing change", "adjusting to new conditions", "complaining", "ignoring rules"],
+        a: "B"
+    }
+];
+
+let data = JSON.parse(localStorage.getItem("quizData")) || DEFAULT_DATA;
+
+const container = document.getElementById("quiz-wrapper");
+const resultBox = document.getElementById("result");
+
+document.querySelector(".stats").innerText =
+    `Tổng cộng ${data.length} câu hỏi`;
+
+data.forEach((item, idx) => {
+    container.innerHTML += `
+        <div class="question-block">
+            <p><b>${idx + 1}. ${item.q}</b></p>
+            <ul>
+                ${item.ops.map((o, i) => {
+                    const L = String.fromCharCode(65 + i);
+                    return `
+                        <li onclick="selectAnswer(${idx}, this)">
+                            <label>
+                                <input type="radio" name="q${idx}" value="${L}">
+                                ${L}. ${o}
+                            </label>
+                        </li>
+                    `;
+                }).join("")}
+            </ul>
+        </div>
+    `;
+});
+
+// ===== ACTIVE =====
+function selectAnswer(qIndex, li) {
+    const ul = li.parentElement;
+    ul.querySelectorAll("li").forEach(el => el.classList.remove("active"));
+    li.classList.add("active");
+    li.querySelector("input").checked = true;
+
+    li.closest(".question-block").classList.remove("not-click");
+}
+
+// ===== NỘP BÀI =====
+function evaluateQuiz() {
+    let score = 0;
+    let notAnswered = 0;
+
+    const blocks = document.querySelectorAll(".question-block");
+
+    // ===== KIỂM TRA TRƯỚC =====
+    blocks.forEach(block => {
+        block.classList.remove("not-click");
+        if (!block.querySelector("input:checked")) {
+            block.classList.add("not-click");
+            notAnswered++;
+        }
+    });
+
+    if (notAnswered > 0) {
+        alert(`⚠️ Còn ${notAnswered} câu hỏi chưa trả lời`);
+        // scroll tới câu chưa làm đầu tiên
+        document.querySelector(".question-block.not-click")
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+        return; // ❌ DỪNG LUÔN, KHÔNG CHẤM
+    }
+
+    // ===== CHẤM ĐIỂM =====
+    blocks.forEach((block, idx) => {
+        const ul = block.querySelector("ul");
+        const selected = ul.querySelector("input:checked");
+
+        ul.querySelectorAll("li").forEach(li =>
+            li.classList.remove("answer", "wrong")
+        );
+
+        const correctIndex = data[idx].a.charCodeAt(0) - 65;
+        const correctLi = ul.children[correctIndex];
+        correctLi.classList.add("answer");
+
+        if (selected.value === data[idx].a) {
+            score++;
+        } else {
+            selected.closest("li").classList.add("wrong");
+        }
+    });
+
+    resultBox.innerHTML = `✅ Kết quả: ${score} / ${data.length}`;
+    window.scrollTo({ top: resultBox.offsetTop - 20, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

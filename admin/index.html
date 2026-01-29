@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style-admin.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <h2 class="h2-cs-adm">Admin – Question management</h2>
+
+    <div class="wrap">
+
+        <!-- FORM -->
+        <div class="form-admin form">
+            <h3 id="formTitle">Thêm câu hỏi</h3>
+
+            <textarea id="q" placeholder="Câu hỏi"></textarea>
+            <input id="a1" placeholder="A">
+            <input id="a2" placeholder="B">
+            <input id="a3" placeholder="C">
+            <input id="a4" placeholder="D">
+
+            <select id="correct">
+                <option value="A">Đáp án đúng: A</option>
+                <option value="B">Đáp án đúng: B</option>
+                <option value="C">Đáp án đúng: C</option>
+                <option value="D">Đáp án đúng: D</option>
+            </select>
+
+            <button onclick="submitForm()">💾 Lưu</button>
+
+        </div>
+
+        <!-- LIST -->
+        <div class="list">
+            <div class="top-list-admin">
+                <h3>Danh sách câu hỏi</h3>
+                <button class="danger" onclick="deleteAll()">❌ Xóa tất cả</button>
+            </div>
+            <div id="list"></div>
+            
+        </div>
+
+    </div>
+
+    <script>
+        let data = JSON.parse(localStorage.getItem("quizData")) || [];
+        let editIndex = null;
+
+        function save() {
+            localStorage.setItem("quizData", JSON.stringify(data));
+            render();
+        }
+
+        function submitForm() {
+            if (!q.value.trim()) {
+                alert("Chưa nhập câu hỏi");
+                return;
+            }
+
+            const obj = {
+                q: q.value,
+                a: correct.value,
+                ops: [a1.value, a2.value, a3.value, a4.value]
+            };
+
+            if (editIndex === null) {
+                // ADD
+                data.push(obj);
+            } else {
+                // UPDATE
+                data[editIndex] = obj;
+            }
+
+            resetForm();
+            save();
+        }
+
+        function editQuestion(index) {
+            const item = data[index];
+            q.value = item.q;
+            a1.value = item.ops[0];
+            a2.value = item.ops[1];
+            a3.value = item.ops[2];
+            a4.value = item.ops[3];
+            correct.value = item.a;
+
+            editIndex = index;
+            document.getElementById("formTitle").innerText = "Chỉnh sửa câu hỏi";
+        }
+
+        function resetForm() {
+            q.value = a1.value = a2.value = a3.value = a4.value = "";
+            correct.value = "A";
+            editIndex = null;
+            document.getElementById("formTitle").innerText = "Thêm câu hỏi";
+        }
+
+        function deleteOne(index) {
+            if (!confirm("Xóa câu hỏi này?")) return;
+            data.splice(index, 1);
+            save();
+        }
+
+        function deleteAll() {
+            if (!confirm("Xóa TẤT CẢ câu hỏi?")) return;
+            data = [];
+            save();
+        }
+
+        function render() {
+            list.innerHTML = "";
+
+            if (data.length === 0) {
+                list.innerHTML = "<i>Chưa có câu hỏi nào</i>";
+                return;
+            }
+
+            data.forEach((item, i) => {
+                list.innerHTML += `
+                <div class="item">
+                    <b>${i + 1}. ${item.q}</b><br>
+                    A. ${item.ops[0]}<br>
+                    B. ${item.ops[1]}<br>
+                    C. ${item.ops[2]}<br>
+                    D. ${item.ops[3]}<br>
+                    <b>Đúng:</b> ${item.a}<br>
+                    <div class="box-btn-edit">
+                        <button class="edit" onclick="editQuestion(${i})">Sửa</button>
+                        <button class="danger small" onclick="deleteOne(${i})">Xóa</button> 
+                    </div>
+                    
+                </div>
+            `;
+            });
+        }
+
+        render();
+    </script>
+
+</body>
+</html>
